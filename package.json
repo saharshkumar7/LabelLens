@@ -1,0 +1,19 @@
+{
+  "name": "labellens",
+  "version": "1.0.0",
+  "description": "Smart medicine-strip and food-label scanner that reads tiny print aloud in Hindi and English. Offline-capable PWA, runs fully in the browser.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "saharshkumar7",
+  "homepage": "https://saharshkumar7.github.io/labellens/",
+  "repository": { "type": "git", "url": "git+https://github.com/saharshkumar7/labellens.git" },
+  "bugs": { "url": "https://github.com/saharshkumar7/labellens/issues" },
+  "keywords": ["ocr", "accessibility", "health", "pwa", "tesseract-js", "hindi", "food-labels", "sdg"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "check": "node scripts/build.mjs --check",
+    "build": "node scripts/build.mjs"
+  }
+}

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LabelLens — Read the tiny print</title>
+  <meta name="description" content="Scan medicine strips and food packets. LabelLens reads the tiny print, warns about expiry and hidden sugar or palm oil, and speaks it out loud in English or Hindi.">
+  <meta name="theme-color" content="#3b5bfd">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Fragment+Mono&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="canonical" href="https://saharshkumar7.github.io/labellens/" />
+  <meta property="og:url" content="https://saharshkumar7.github.io/labellens/" />
+  <meta name="author" content="saharshkumar7" />
+</head>
+<body>
+<div class="app">
+  <!-- ============ HEADER ============ -->
+  <header class="topbar">
+    <a class="brand box" href="#scan" data-tab="scan" aria-label="LabelLens home">
+      <img src="assets/logo.svg" alt="" width="26" height="26"><b>LabelLens</b>
+    </a>
+    <nav class="tabs" aria-label="Main">
+      <button class="tab active" data-tab="scan"><span class="ti">📷</span><span data-i18n="tabScan">Scan</span></button>
+      <button class="tab" data-tab="magnify"><span class="ti">🔍</span><span data-i18n="tabMag">Magnifier</span></button>
+      <button class="tab" data-tab="cabinet"><span class="ti">💊</span><span data-i18n="tabCab">Family Cabinet</span><i class="badge hidden" id="cabBadge"></i></button>
+      <button class="tab" data-tab="about"><span class="ti">ℹ️</span><span data-i18n="tabAbout">About</span></button>
+    </nav>
+    <div class="top-actions">
+      <button class="box icon" id="fontDown" title="Smaller text" aria-label="Smaller text">A<sup>−</sup></button>
+      <button class="box icon" id="fontUp" title="Bigger text" aria-label="Bigger text">A<sup>+</sup></button>
+      <button class="box icon" id="themeBtn" title="Dark / light" aria-label="Toggle dark mode">🌙</button>
+      <button class="box" id="langBtn" title="Language / भाषा">हिंदी</button>
+      <button class="box dark cta" id="ctaScan" data-i18n="ctaScan">Start Scanning</button>
+    </div>
+  </header>
+
+  <div id="alertBar" class="alert-bar hidden" role="status"></div>
+
+  <main>
+    <!-- ============ SCAN ============ -->
+    <section class="view active" id="view-scan">
+      <!-- hero: cloud sky + news windows -->
+      <section class="hero">
+        <div class="sky" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i></div>
+        <div class="news-stack">
+          <div class="win news">
+            <div class="win-bar"><span id="newsDate">Today</span> ▪ LabelLens News</div>
+            <div class="win-body">
+              <p class="mono up" data-i18n="news1a">NO MORE SQUINTING</p>
+              <p class="mono" data-i18n="news1b">Any medicine strip, read out loud</p>
+              <button class="btn primary mono" id="heroScan" data-i18n="news1c">Scan a label now</button>
+            </div>
+          </div>
+          <div class="win news">
+            <div class="win-bar">v1.0 ▪ What's new</div>
+            <div class="win-body">
+              <p class="mono">🎉 <span data-i18n="news2">Hindi voice + Family Medicine Cabinet are live</span></p>
+              <a href="#about" class="mono ulink" data-tab="about" data-i18n="readMore">Read more</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <p class="intro-line"><span>Introducing LabelLens</span><span class="dots" aria-hidden="true"></span><span data-i18n="introRight">Intelligence beyond the tiny print</span></p>
+
+      <div class="mega-wrap">
+        <div class="vtext mono" aria-hidden="true">TGFiZWxMZW5zOiBSZWFkIHRoZSB0aW55IHByaW50LiBTdGF5IHNhZmUu</div>
+        <h1 class="mega" data-i18n="mega">The First Label Reader That Reads Tiny Print Out Loud.</h1>
+        <button class="pink-btn" id="heroDemo"><span data-i18n="tryDemo">Try A Demo Label</span><i>▶</i></button>
+      </div>
+
+      <!-- pink band with the scanner desk -->
+      <section class="band" id="desk">
+        <div class="band-big" data-i18n-html="bandBig">Tiny Print,<br>Giant Answers.</div>
+        <p class="mono band-note">*<span data-i18n="bandNote">Checks 45+ common medicines &amp; 45+ hidden food ingredients</span> <a href="#about" class="ulink" data-tab="about">(Proof)</a></p>
+        <div class="corners" aria-hidden="true"><i></i><i></i></div>
+        <div class="desk">
+          <span class="tag mono" data-i18n="deskTag">Scan Desk</span>
+      <div class="scan-grid">
+        <div class="col-left">
+          <div class="card scanner" data-title="LabelLens Scanner">
+            <div class="mode-row" role="radiogroup" aria-label="What are you scanning?">
+              <button class="mode active" data-mode="auto">✨ <span data-i18n="modeAuto">Auto</span></button>
+              <button class="mode" data-mode="medicine">💊 <span data-i18n="modeMed">Medicine</span></button>
+              <button class="mode" data-mode="food">🍪 <span data-i18n="modeFood">Food</span></button>
+              <span class="engine" id="engineChip" title="Text reader status"><i></i><span>OCR</span></span>
+            </div>
+
+            <div class="viewport" id="viewport">
+              <video id="video" playsinline muted autoplay></video>
+              <canvas id="still" class="hidden"></canvas>
+              <div class="frame hidden" id="frame"><i></i><i></i><i></i><i></i><div class="laser"></div></div>
+              <div class="vp-empty" id="vpEmpty">
+                <svg class="hero-art" viewBox="0 0 320 200" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="hs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9ecf2"/><stop offset=".5" stop-color="#c9cfd9"/><stop offset="1" stop-color="#f3f5f8"/></linearGradient>
+                    <linearGradient id="hp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9f43"/><stop offset="1" stop-color="#e8590c"/></linearGradient>
+                    <linearGradient id="hl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b5bfd"/><stop offset="1" stop-color="#8b3dff"/></linearGradient>
+                  </defs>
+                  <g transform="rotate(-8 90 110)">
+                    <rect x="22" y="50" width="140" height="96" rx="12" fill="url(#hs)" stroke="#aab2bf"/>
+                    <g fill="#fff" stroke="#9aa3b0"><circle cx="50" cy="78" r="13"/><circle cx="50" cy="118" r="13"/><circle cx="86" cy="78" r="13"/><circle cx="86" cy="118" r="13"/></g>
+                    <rect x="110" y="66" width="40" height="6" rx="3" fill="#3b5bfd"/><rect x="110" y="80" width="34" height="4" rx="2" fill="#8a94a6"/><rect x="110" y="90" width="28" height="4" rx="2" fill="#8a94a6"/>
+                    <rect x="110" y="118" width="38" height="8" rx="3" fill="#e5383b"/>
+                  </g>
+                  <g transform="rotate(7 230 100)">
+                    <path d="M180 40 h90 l-6 12 6 12 v80 l-6 12 6 12 h-90 l6-12 -6-12 v-80 l6-12z" fill="url(#hp)"/>
+                    <rect x="194" y="70" width="62" height="10" rx="5" fill="#fff" opacity=".9"/>
+                    <rect x="194" y="88" width="46" height="6" rx="3" fill="#fff" opacity=".6"/>
+                    <circle cx="225" cy="128" r="18" fill="#ffd23f"/><text x="225" y="134" text-anchor="middle" font-size="16" font-weight="800" fill="#7a3200">E</text>
+                  </g>
+                  <g transform="translate(150 70)">
+                    <circle cx="40" cy="40" r="34" fill="#ffffff" fill-opacity=".35" stroke="url(#hl)" stroke-width="9"/>
+                    <path d="M64 64 l26 26" stroke="#ffb020" stroke-width="13" stroke-linecap="round"/>
+                    <path d="M26 41 l10 10 19-20" stroke="#12a150" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                  <g fill="#ffb020"><path d="M40 22l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M292 160l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
+                </svg>
+                <p class="vp-hint" data-i18n="camHint">Hold a medicine strip or food packet inside the frame</p>
+                <button class="btn primary" id="startCam">📷 <span data-i18n="startCam">Start camera</span></button>
+              </div>
+              <div class="vp-tools hidden" id="vpTools">
+                <button class="round" id="flipBtn" title="Flip camera">🔄</button>
+                <button class="round hidden" id="torchBtn" title="Light">🔦</button>
+                <button class="round" id="stopCam" title="Close camera">✖</button>
+              </div>
+              <div class="vp-progress hidden" id="vpProgress">
+                <div class="spinner"></div>
+                <b id="progLabel">…</b>
+                <div class="pbar"><i id="progBar"></i></div>
+              </div>
+            </div>
+
+            <div class="scan-actions">
+              <button class="btn primary xl" id="captureBtn">🔎 <span data-i18n="read">Read Label</span></button>
+              <label class="btn ghost" id="uploadLbl">🖼️ <span data-i18n="upload">Upload photo</span>
+                <input type="file" id="fileIn" accept="image/*" hidden>
+              </label>
+              <button class="btn ghost" id="autoBtn" aria-pressed="false">🤖 <span id="autoLbl" data-i18n="autoOff">Auto-scan: OFF</span></button>
+            </div>
+
+            <details class="more">
+              <summary>⌨️ <span data-i18n="moreInputs">No camera? Type text or a barcode</span></summary>
+              <textarea id="pasteIn" rows="4" data-i18n-ph="pastePh" placeholder="Paste or type the text printed on the label…"></textarea>
+              <button class="btn small" id="pasteBtn" data-i18n="analyse">Check this text</button>
+              <div class="barcode-row">
+                <input id="barcodeIn" inputmode="numeric" data-i18n-ph="barcodePh" placeholder="Barcode number">
+                <button class="btn small" id="barcodeBtn" data-i18n="lookup">Look up product</button>
+              </div>
+            </details>
+          </div>
+
+          <div class="card samples" data-title="Demo Labels">
+            <h3 data-i18n="samplesTitle">No packet handy? Try a demo label</h3>
+            <div class="sample-grid">
+              <button class="sample s-red" data-sample="medExp"><span>💊</span><b data-i18n="sMedExp">Expired tablet strip</b></button>
+              <button class="sample s-amber" data-sample="medSoon"><span>⏳</span><b data-i18n="sMedSoon">Expiring soon</b></button>
+              <button class="sample s-green" data-sample="medOk"><span>🤧</span><b data-i18n="sMedOk">Allergy tablets</b></button>
+              <button class="sample s-red" data-sample="biscuit"><span>🍪</span><b data-i18n="sBiscuit">"Multigrain" biscuits</b></button>
+              <button class="sample s-red" data-sample="drink"><span>🥤</span><b data-i18n="sDrink">Orange cold drink</b></button>
+              <button class="sample s-green" data-sample="makhana"><span>🌰</span><b data-i18n="sMakhana">Roasted makhana</b></button>
+            </div>
+          </div>
+
+          <div class="card recent hidden" id="recentCard" data-title="History">
+            <div class="row-between"><h3 data-i18n="recent">Recent scans</h3><button class="link" id="clearRecent" data-i18n="clear">Clear</button></div>
+            <ul id="recentList"></ul>
+          </div>
+        </div>
+
+        <div class="col-right">
+          <div class="card result" id="result" aria-live="polite" data-title="Result">
+            <div class="result-empty">
+              <div class="pulse-lens"><img src="assets/logo.svg" alt="" width="84" height="84"></div>
+              <h2 data-i18n="emptyTitle">Your results appear here</h2>
+              <p data-i18n="emptyText">Big letters, clear colours, and spoken out loud in English or Hindi.</p>
+              <div class="feature-pills">
+                <span>📅 Expiry check</span><span>💊 What it's for</span><span>🛢️ Palm oil</span><span>🍬 Hidden sugar</span><span>🔊 Hindi voice</span><span>📦 Barcode</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+        </div><!-- /desk -->
+      </section><!-- /band -->
+    </section>
+
+    <!-- ============ MAGNIFIER ============ -->
+    <section class="view" id="view-magnify">
+      <div class="card mag" data-title="Magnifier">
+        <div class="mag-head">
+          <div><h2 data-i18n="magTitle">Magnifier</h2><p data-i18n="magText">Zoom into tiny print and change colours to read easily.</p></div>
+        </div>
+        <div class="mag-stage" id="magStage">
+          <video id="magVideo" playsinline muted autoplay></video>
+          <canvas id="magStill" class="hidden"></canvas>
+          <div class="vp-empty" id="magEmpty">
+            <div class="big-emoji">🔍</div>
+            <button class="btn primary" id="magStart">📷 <span data-i18n="startCam">Start camera</span></button>
+          </div>
+        </div>
+        <div class="mag-controls">
+          <label class="zoom-ctl"><span data-i18n="zoom">Zoom</span> <input type="range" id="magZoom" min="1" max="6" step="0.1" value="2.5"><b id="magZoomVal">2.5×</b></label>
+          <div class="seg" id="magFilters">
+            <button class="active" data-f="none" data-i18n="fNormal">Normal</button>
+            <button data-f="contrast" data-i18n="fContrast">High contrast</button>
+            <button data-f="invert" data-i18n="fInvert">Invert</button>
+            <button data-f="yellow" data-i18n="fYellow">Yellow on black</button>
+          </div>
+          <button class="btn ghost" id="magFreeze">⏸️ <span data-i18n="freeze">Freeze</span></button>
+          <button class="btn primary" id="magRead">🔎 <span data-i18n="read">Read Label</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CABINET ============ -->
+    <section class="view" id="view-cabinet">
+      <div class="card cab-head" data-title="Family Cabinet">
+        <div>
+          <h2 data-i18n="cabTitle">Family Medicine Cabinet</h2>
+          <p data-i18n="cabText">Every medicine you save is tracked here.</p>
+        </div>
+        <button class="btn primary" id="speakAll">🔊 <span data-i18n="speakAll">Read out all</span></button>
+      </div>
+      <div class="cab-summary" id="cabSummary"></div>
+      <div class="cab-list" id="cabList"></div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="view" id="view-about">
+      <div class="card about-hero">
+        <img src="assets/logo.svg" alt="" width="96" height="96">
+        <div>
+          <h2>LabelLens</h2>
+          <p class="lead">A smart medicine-strip &amp; food-packet scanner for families. Point the camera, and LabelLens reads the tiny print, shows the important parts in huge letters, and speaks them out loud in simple Hindi or English.</p>
+        </div>
+      </div>
+      <div class="about-grid">
+        <div class="card"><h3>😟 The problem</h3><p>Expiry dates, warnings and ingredients are printed in letters smaller than 2&nbsp;mm. Elderly people struggle to read medicine strips, and families buy "healthy" snacks without noticing palm oil, hidden sugar and chemical additives on the back.</p></div>
+        <div class="card"><h3>💡 The solution</h3><p>Camera → image clean-up → on-device text recognition (OCR) → smart rules that find the expiry date, recognise 45+ common medicines, flag 45+ harmful ingredients by name and INS number, read the nutrition table, and catch misleading front-of-pack claims.</p></div>
+        <div class="card"><h3>👵 Who it helps</h3><p>Senior citizens, people with weak eyesight, parents and school children. Large text, high-contrast mode, a live magnifier, and voice output make it usable for everyone.</p></div>
+        <div class="card"><h3>🔒 Private by design</h3><p>Photos are processed inside your browser. Nothing is uploaded. Only a barcode number (if you use barcode lookup) is sent to the free Open Food Facts database.</p></div>
+      </div>
+      <div class="card">
+        <h3>🎯 Sustainable Development Goals</h3>
+        <div class="sdg-row">
+          <div class="sdg s3"><b>3</b><span>Good Health &amp; Well-being</span></div>
+          <div class="sdg s10"><b>10</b><span>Reduced Inequalities</span></div>
+          <div class="sdg s12"><b>12</b><span>Responsible Consumption &amp; Production</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>⚙️ Settings</h3>
+        <label class="switch"><input type="checkbox" id="hindiOcr"><span></span><b data-i18n="hindiOcr">Also read Hindi text on labels</b></label>
+        <label class="switch"><input type="checkbox" id="autoSpeak"><span></span><b>🔊 Speak results automatically / नतीजे अपने-आप बोलें</b></label>
+        <label class="switch"><input type="checkbox" id="slowVoice"><span></span><b data-i18n="slowVoice">Slow, clear voice</b></label>
+        <p class="muted small mono">LabelLens v1.0.0</p>
+        <p class="muted small">Tech: HTML · CSS · JavaScript · Tesseract.js OCR · Web Speech API · Barcode Detection / ZXing · Open Food Facts · works as an installable app (PWA).</p>
+        <p class="muted small" data-i18n="disclaimer">LabelLens gives general information only. Always follow your doctor's advice.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- dialogs -->
+<dialog id="ingDialog" class="sheet">
+  <form method="dialog">
+    <div id="ingBody"></div>
+    <div class="sheet-actions"><button class="btn ghost" id="ingSpeak">🔊</button><button class="btn primary" value="close">OK</button></div>
+  </form>
+</dialog>
+<dialog id="saveDialog" class="sheet">
+  <form method="dialog" id="saveForm">
+    <h3 data-i18n="who">Who is this medicine for?</h3>
+    <div class="who-chips" id="whoChips"></div>
+    <input id="whoIn" data-i18n-ph="whoPh" placeholder="e.g. Dadi, Papa, Me" maxlength="24">
+    <div class="sheet-actions"><button class="btn ghost" value="cancel" data-i18n="cancel">Cancel</button><button class="btn primary" value="save" id="saveConfirm" data-i18n="saveBtn">Save</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<script src="js/data-medicines.js"></script>
+<script src="js/data-ingredients.js"></script>
+<script src="js/analyzer.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/ocr.js"></script>
+<script src="js/samples.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

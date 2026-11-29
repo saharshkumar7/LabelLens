@@ -1,0 +1,14 @@
+{
+  "name": "LabelLens — Smart Medicine & Food Label Scanner",
+  "short_name": "LabelLens",
+  "description": "Reads tiny print on medicine strips and food packets, warns about expiry and hidden sugar / palm oil, and speaks it out loud in English or Hindi.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f6fb",
+  "theme_color": "#3b5bfd",
+  "icons": [
+    { "src": "assets/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
