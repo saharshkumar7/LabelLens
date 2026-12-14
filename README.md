@@ -15,7 +15,7 @@ A smart medicine-strip & food-packet scanner for families. Point a camera at the
 ![PWA](https://img.shields.io/badge/PWA-installable-1d1b1c)
 ![SDG 3 · 10 · 12](https://img.shields.io/badge/SDG-3%20%C2%B7%2010%20%C2%B7%2012-4c9f38)
 
-**[▶ Live demo](https://saharshkumar7.github.io/labellens/)** · **[⬇ Download v1.0.0](https://github.com/saharshkumar7/labellens/releases/latest)** · **[🐞 Report a wrong reading](https://github.com/saharshkumar7/labellens/issues/new/choose)**
+**[▶ Live demo](https://saharshkumar7.github.io/LabelLens/)** · **[⬇ Download v1.0.0](https://github.com/saharshkumar7/labellens/releases/latest)** · **[🐞 Report a wrong reading](https://github.com/saharshkumar7/labellens/issues/new/choose)**
 
 <img src="docs/screenshots/hero.png" alt="LabelLens home screen" width="900">
 
