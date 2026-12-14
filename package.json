@@ -6,7 +6,7 @@
   "type": "module",
   "license": "MIT",
   "author": "saharshkumar7",
-  "homepage": "https://saharshkumar7.github.io/labellens/",
+  "homepage": "https://saharshkumar7.github.io/LabelLens/",
   "repository": { "type": "git", "url": "git+https://github.com/saharshkumar7/labellens.git" },
   "bugs": { "url": "https://github.com/saharshkumar7/labellens/issues" },
   "keywords": ["ocr", "accessibility", "health", "pwa", "tesseract-js", "hindi", "food-labels", "sdg"],
